@@ -96,15 +96,15 @@
         "url": "https://api.ffcorientation.fr/media/invitations/Aa_SAMOIS__SAMEDI__28_NOV__P1lC9Ne.pdf"
       },
       {
-        "texte": "Horaires Clubs",
-        "url": "http://www.samois.coursedorientation.fr/startlist_samedi-28_clubs.pdf"
+        "texte": "Résultats",
+        "url": "http://www.samois.coursedorientation.fr/resultats_28_nov_samois.pdf"
       },
       {
-        "texte": "Horaires Circuits",
-        "url": "http://www.samois.coursedorientation.fr/startlist_samedi-28_circuits.pdf"
+        "texte": "Temps intermédiaires SI",
+        "url": "http://www.samois.coursedorientation.fr/resultats-si-28-samois.pdf"
       }
     ],
-    "maj": "10/11/2026 08:04"
+    "maj": "30/11/2026 18:26"
   },
   "groupe4": {
     "titre": "",
