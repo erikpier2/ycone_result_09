@@ -5,7 +5,7 @@
     "limite d'inscription vendredi 20/11",
     "Etape 15 de la Coupe de Ligue",
     ""  
-],
+  ],
   "liens": [
     {
       "texte": "cdco89",
@@ -40,13 +40,13 @@
 },
 
   "groupe2": {
-"titre": "MD régionale Saint-Fargeau(89) dim 29/11",
-"textes": [
+    "titre": "MD régionale Saint-Fargeau(89) dim 29/11",
+    "textes": [
     "limite d'inscription vendredi 20/11",
     "Etape 16 de la Coupe de Ligue",
     "Championnat de l'Yonne 2026"
   ],
-  "liens": [
+    "liens": [
     {
       "texte": "CDCO89 ",
       "url": "https://cdco89.fr/championnat-de-lyonne-2026/"
