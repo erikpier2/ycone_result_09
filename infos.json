@@ -169,12 +169,12 @@
       "url": "https://perrin.alwaysdata.net/co-live/index.html?course_id=27"
     },
     {
-      "texte":"Horaires Sprint",
-      "url":"https://cdco89.fr/wp-content/uploads/2026/11/Horaires-depart-Clubs-Sprint-St-Fargeau-2026.html"
+      "texte":"",
+      "url":""
     },
     {
-      "texte": "Consignes Sprint",
-      "url": "https://cdco89.fr/wp-content/uploads/2026/11/Consignes-course-SPRINT-St-Fargeau-v2.pdf"
+      "texte": "",
+      "url": ""
     },
     {
       "texte": "",
@@ -185,7 +185,7 @@
       "url": ""
     }
   ],
-  "maj": "26/11/2026 06:30"
+  "maj": "30/11/2026 08:07"
 },
 
 "groupe8": {
@@ -209,12 +209,12 @@
         "url": "https://perrin.alwaysdata.net/co-live/index.html?course_id=28"
       },          
       {
-        "texte": "Horaires MD",
-        "url": "https://drive.google.com/file/d/19CdL5l1QhSt43dr1KPLEbVLEAGQWbEOt/view?usp=sharing"
+        "texte": "",
+        "url": ""
       },
       {
-        "texte":"Consignes MD",
-        "url":"https://cdco89.fr/wp-content/uploads/2026/11/Consignes-course-MD-St-Fargeau-v2.pdf"
+        "texte":"",
+        "url":""
       },
       {
         "texte": "",
@@ -225,7 +225,7 @@
         "url": ""
       }
     ],
-    "maj": "26/11/2026 06:30"
+    "maj": "30/11/2026 08:07"
   },
 
   "groupe9": {
