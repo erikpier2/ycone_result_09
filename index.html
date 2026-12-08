@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
-<!-- chatgpt 03/10/2026 19:37 -->
-<head>
-    <title>Horaires/Résultats CLUB</title>
+  <head>
+    <title>Horaires/Résultats YCÔNE septembre 2026 </title>
     <meta charset="UTF-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0,
-                minimum-scale=0.6, maximum-scale=3.0,
-                user-scalable=yes, viewport-fit=cover">
+    <!--<meta name="viewport" content="width=device-width, initial-scale=0.8, minimum-scale=0.6, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.6, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover" />    
+    <meta name="author" content="erikpier"> 
+    <link rel="stylesheet" href="https://cloudflare.com">
 
-    <meta name="author" content="erikpier">
-    <!--<link rel="icon" href="logo-icon.svg" type="image/svg+xml">-->
 <style>
     /* =========================================================
         CONFIGURATION GÉNÉRALE
@@ -99,7 +96,7 @@
     }
 
     /* =========================================================
-        TITRES
+        EN-TÊTE : TITRE + 3 ICÔNES EN LIGNE À DROITE (OU CENTRÉ SOUS LE TITRE)
     ========================================================= */
     h1 {
         background: var(--bg-fond); /* Fond pour éviter la transparence */
@@ -117,24 +114,44 @@
         color: var(--texte2);
     }
 
-    /* Alignement horizontal de l'icône et des titres */
     .header-container {
-        display: flex;
-        align-items: center; /* Aligne verticalement l'icône et le texte au centre */
-        gap: 15px;           /* Crée un espace de 15px entre l'icône et les titres */
-        padding: 10px;       /* Optionnel : ajoute un peu d'espace autour du bloc */
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center;
+        align-items: flex-end;      /* Aligne la ligne des 3 icônes avec "en cours et à venir" */
+        gap: 15px 30px;
+        padding: 8px;
     }
 
-    /* Optionnel : Remise à zéro des marges des titres pour éviter les décalages */
-    .titles-block h1, 
-    .titles-block h2 {
-        margin: 0;
+    .header-left {
+        display: flex !important;
+        align-items: center;
+        gap: 15px;
+        margin-right: auto;         /* Pousse les 3 icônes à droite tant qu'il y a de la place */
     }
 
-    /* Optionnel : Un petit espace sous le H1 si vous le souhaitez */
-    .titles-block h1 {
-        margin-bottom: 4px;
+    @media (max-width: 600px) {
+        .header-left {
+            margin-right: 0;        /* Permet le centrage parfait quand les icônes passent dessous */
+        }
     }
+
+    /* Force les 3 icônes à rester côte à côte en ligne horizontale */
+    .header-icons {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 15px !important;
+    }
+
+    /* Supprime d'éventuelles marges ou retours à la ligne sur chaque icône */
+    .header-icons > * {
+        display: inline-flex !important;
+        margin: 0 !important;
+    }
+
 
     /* =========================================================
         CONTENEUR DU TABLEAU
@@ -496,7 +513,7 @@
     .lien-svg:hover svg {
         transform: scale(1.25);
     }
-
+    
     .lien-image {
         overflow: hidden;
     }
@@ -509,6 +526,23 @@
     .lien-image:hover img {
         transform: scale(1.25);
     }
+
+    .bouton {
+        display: inline-block;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        background-color: #16a34a;   /*#0066cc est un bleu vif */
+        color: rgb(244, 240, 24);
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.2s; /* Animation douce */
+    }
+
+    .bouton:hover {
+        background-color: #004499;
+        color: white;
+    } 
 
     /* =========================================================
         BOUTON INFO ⓘ
@@ -713,40 +747,164 @@
         /* Optionnel : garantit que le ratio carré (1:1) reste parfait */
         aspect-ratio: 1 / 1;    
     }
+
+    /*=========================================================
+        MODIFICATIONS POUR LE HEADER PRINCIPAL
+    /*=========================================================*/
+      /* Conteneur principal de l'en-tête */
+    .entete-ycone {
+        display: flex;
+        justify-content: flex-start; /* Pousse les SVG à droite */
+        align-items: flex-end;       /* Aligne les SVG sur le bas (niveau 2e ligne) */
+        flex-wrap: wrap;             /* Permet le passage à la ligne sur mobile */
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* Bloc Icône + Textes */
+    .bloc-titre {
+        display: flex;
+        align-items: stretch; /* Étire l'icône sur la hauteur des 2 lignes */
+         gap: 15px;           /* Espace entre l'icône et le titre */
+    }
+
+    /* L'icône s'adapte à la hauteur des deux lignes */
+    .icone-principale {
+        height: 4.2em;        /* Ajuste cette valeur si besoin selon la taille de ta police */
+        width: auto;
+        object-fit: contain;
+    }
+
+    /* Conteneur des 2 lignes de texte */
+    .textes-titre {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;   /* Centre la 2e ligne par rapport au titre */
+    }
+
+    .titre-principal {
+        margin: 0;            /* Supprime les marges par défaut */
+        font-size: 1.8rem;
+        line-height: 1.1;
+    }
+
+    .sous-titre {
+        margin: 4px 0 0 0;    /* Réduit l'interligne avec le titre */
+        font-size: 1.1rem;    /* Police plus petite */
+        line-height: 1.1;
+    }
+
+    /* Les 3 images SVG cliquables */
+    .bloc-svg {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .bloc-svg svg {
+        transition: transform 0.2s ease;
+        border-radius: 5px 5px 5px 5px;        
+    } 
+
+    .bloc-svg img {
+        height: 28px;         /* Taille des icônes SVG */
+        width: auto;
+        border-radius: 5px 5px 5px 5px; /* ou 8px pour des coins légèrement arrondis */
+        box-sizing: content-box; /* évite que le padding écrase la taille de l'icône */        
+        transition: transform 0.2s;
+    }
+
+    .bloc-svg img:hover {
+        transform: scale(1.25);
+    }
+
+    .bloc-svg svg:hover {
+        transform: scale(1.25);
+    }  
+    /* Style appliqué UNIQUEMENT à ce SVG */
+    .svg-encadre {
+        border: 1px solid #f0741c;
+        border-radius: 5px 5px 5px 5px; /* ou 8px pour des coins légèrement arrondis */
+        box-sizing: content-box; /* évite que le padding écrase la taille de l'icône */
+        transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    /* Effet au survol du lien parent */
+    .lien-icone:hover .svg-encadre {
+        border-color: #dc2626;
+        transform: scale(1.25);
+    } 
+
+    /* Barre des 3 liens au-dessus du tableau */
+    .liens-navigation {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    /* --- Adaptation Tablette et Mobile (Android) --- */
+    @media (max-width: 768px) {
+    .entete-ycone {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .titre-principal {
+        font-size: 1.3rem;
+    }
+
+    .icone-principale {
+        height: 3.5em;
+    }
+
+    .bloc-svg {
+        align-self: flex-end; /* Garde les SVG décalés à droite sous le titre */
+        justify-content: space-between;
+        align-items: center; /* Distribue les SVG de manière égale sur la largeur disponible */
+    }
+
+    .liens-navigation {
+        flex-direction: column; /* Empile les 3 liens proprement sur petit écran */
+        gap: 8px;
+    }
+    }  
+
 </style>
 </head>
+<body>
+    <div id="body">
+    <div class="header-container">
+        <div class="header-left">
+    <!-- Gauche : Icône + Titre sur 2 lignes -->
+    <div class="header-left">
+        <svg class="icone-principale" alt="Logo YCÔNE" width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">        
+            <!-- vector-effect ajouté pour garder des bordures proportionnelles -->
+            <rect x="10" y="10" width="180" height="180" fill="#f3f1e9" stroke="#453cf4" stroke-width="2" />
+            <rect x="25" y="25" width="150" height="150" fill="none" stroke="#453cf4" stroke-width="14"  />
+            <polygon points="25,175 25,28 170,175" fill="#453cf4"/>
+            <g fill="#453cf4">
+            <text x="66" y="65" font-family="'Helvetica Neue', 'Helvetica Neue', Arial, sans-serif" font-weight="1000" font-size="25" letter-spacing="0">ƳᑕÔᑎᗴ</text>      
+            <text x="98" y="90" font-family="'Helvetica Neue', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="-1">Sens</text>
+            </g> 
+        </svg>        
+        
+        <div class="titles-block">
+            <h1>Agenda YCÔNE 2026 &amp; 2027</h1>
+            <h2>en cours et à venir</h2>
+        </div>
+        </div>
+    </div>
 
-<body> 
-<div id="body">
-
-    <!-- =====================================================
-        TITRE
-    ========================================================== -->
-    <header class="header-container">
-    <!-- Votre icône SVG -->
-    <svg class="mon-icone" width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <!-- vector-effect ajouté pour garder des bordures proportionnelles -->
-        <rect x="10" y="10" width="180" height="180" fill="#f3f1e9" stroke="#453cf4" stroke-width="2" />
-        <rect x="25" y="25" width="150" height="150" fill="none" stroke="#453cf4" stroke-width="14"  />
-        <polygon points="25,175 25,28 170,175" fill="#453cf4"/>
-        <g fill="#453cf4">
-        <text x="66" y="65" font-family="'Helvetica Neue', 'Helvetica Neue', Arial, sans-serif" font-weight="1000" font-size="25" letter-spacing="0">ƳᑕÔᑎᗴ</text>      
-        <text x="98" y="90" font-family="'Helvetica Neue', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="-1">Sens</text>
-        </g> 
-    </svg>
-    <!-- Le bloc contenant vos titres -->
-    <div class="titles-block">
-    <h1>
-        Agenda YCÔNE 2026 &#8195;&#8195;
-        <span style="font-size: 10px;">
-            01/11/2026 au 31/12/2026 &#8195;&#8195;
-            
-            <a  class="lien-svg" 
-            href="https://perrin.alwaysdata.net/co-live/index.html"
-            target="_blank"
-                title="OrientLive"> 
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="26" height="26" role="img" aria-hidden="true">
-                <title>OrientLive</title>
+    <!-- Droite (ou dessous sur mobile) : Vos 3 liens avec leurs SVG -->
+    <div class="header-icons">
+            <a class="bouton" id="lienAgenda" href="#" target="_blank" rel="noopener"
+            title="Consulter l'agenda FFCO"> Agenda FFCO
+            </a>&#8195;        
+            <a href="https://perrin.alwaysdata.net/co-live/index.html"            
+            target="_blank" title="OrientLive" alt="OrientLive">
+            <svg  class="svg-encadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="26" height="26" role="img" aria-hidden="true">
                 <rect width="128" height="128" rx="30" fill="#1D6B43"/>
                 <!-- courbes de niveau -->
                 <ellipse cx="60" cy="74" rx="52" ry="36" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
@@ -760,1054 +918,322 @@
                 <!-- ondes : direct -->
                 <path d="M88 31 A13 13 0 0 1 101 44" fill="none" stroke="#FFC27A" stroke-width="5" stroke-linecap="round"/>
                 <path d="M88 19 A25 25 0 0 1 113 44" fill="none" stroke="#FFC27A" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>
-                </svg>
-            </a>&#8195;&#8195;<!---->
-            <a class="lien-image" 
-            href="https://www.co-live.fr/olive/resultats.php"
-            target="_blank" title="O'Live">
-                <img viewBox="0 0 128 128" width="25" height="25" role="img" aria-hidden="true" 
-                src="https://play-lh.googleusercontent.com/1WkCLuYt-HrnFsMi9wBW3RvkqlGNcJ0wnRkufS904cY2mvr6tXZ4uDpc-LPlw7Bx1g5TW3u5RWKr0Jgk6wlU=w480-h960-rw"
-                alt="O'Live résultats"/>
-            </a>        
-            </span>          
+            </svg></a>&#8195;           
 
-    </h1>
-    <h2>
-        &#8195;
-        Lien :
-        <a class="lien"
-            href="https://erikpier2.github.io/ycone_2026/"
-            target="_blank">
-            <i>HISTORIQUE</i>
-        </a>
-        <span>
-            &#8195;&#8195;&#8195;&#8195;&#8195;
-        </span>
-        Calendrier de la Ligue :
-        <a class="lien"
-            href="https://docs.google.com/spreadsheets/d/1httJl1hiOHUBR7Vo0rlS1slkQXeuAh_5/edit?gid=91997828#gid=91997828"
-            target="_blank">
-            <i>LBFCO</i>
-        </a>
-        <span>
-            &#8195;&#8195;&#8195;&#8195;&#8195;
-        </span>
-        <a class="lien-svg" id="lienAgenda" href="#" target="_blank" rel="noopener"
-        title="Consulter l'agenda FFCO"> 
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" style=" border: 1px solid #ccc;">
-            <!-- Triangle supérieur gauche (Blanc) -->
-            <polygon points="0,0 100,0 0,100" fill="#FFFFFF" />
-            <!-- Triangle inférieur droit (Orange) -->
-            <polygon points="100,0 100,100 0,100" fill="#EE6600" />
-        </svg>
-    </a>
-    Agenda FFCO        
+            <a class="bloc-svg" href="https://www.co-live.fr/olive/resultats.php"
+            target="_blank" title="O'Live résultats">
+            <img viewBox="0 0 128 128" width="25" height="25" role="img" aria-hidden="true"
+            src="https://play-lh.googleusercontent.com/1WkCLuYt-HrnFsMi9wBW3RvkqlGNcJ0wnRkufS904cY2mvr6tXZ4uDpc-LPlw7Bx1g5TW3u5RWKr0Jgk6wlU=w480-h960-rw"/>
+            </a>&#8195;
 
-
-
-
-</h2>
-</div>
-</header>
-
-    
-    <!-- =====================================================
-    LIENS
-    ===================================================== -->
-
-    <!-- =====================================================
-        CHARGEMENT
-    ======================================================= -->
-    <div id="loading">
-        ...
+            <a class="bloc-svg" 
+            href="https://liveresultat.orientering.se/beta/?lang=fr"
+            target="_blank" title="liveresultat" alt="liveresultat">                    
+            <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="30" height="30" rx="4" fill="#ffffff"></rect>
+                <path d="M31 1 v26 a4 4 0 0 1 -4 4 H1 Z" fill="orange"></path>
+                <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="rgba(0,0,0,0.15)" 
+                stroke-width="1"></rect></svg>
+            </a> 
     </div>
+</div> 
+
+    <!-- Les 3 liens au-dessus du tableau -->
+    <nav class="liens-navigation">
+        <h2>Lien : <a class="lien" href="https://erikpier2.github.io/ycone_2026/"
+            target="_blank"><i>HISTORIQUE</i></a>
+            <span>
+                &#8195;&#8195;&#8195;&#8195;&#8195;
+            </span>
+            Calendrier de la Ligue :
+            <a class="lien"
+                href="https://docs.google.com/spreadsheets/d/1httJl1hiOHUBR7Vo0rlS1slkQXeuAh_5/edit?gid=91997828#gid=91997828"
+                target="_blank">
+                <i>LBFCO</i>
+            </a>         
+            
+            <!--  <span>   
+                &#8195;&#8195;&#8195;&#8195;&#8195;
+            </span>
+            <a class="bouton" id="lienAgenda" href="#" target="_blank" rel="noopener"
+            title="Consulter l'agenda FFCO"> Agenda FFCO
+            </a>-->
+            <!--
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="32" height="32" style=" border: 1px solid #ccc;">           
+                Triangle supérieur gauche (Blanc)
+                <polygon points="0,0 100,0 0,100" fill="#FFFFFF" /> 
+                Triangle inférieur droit (Orange) 
+                <polygon points="100,0 100,100 0,100" fill="#EE6600" />
+            </svg>
+            -->
+        </h2>
+    </nav>
 
     <!-- =====================================================
-        TABLEAU
+        TITRE
     ========================================================== -->
-    <div id="excel-table-container"
-        class="table-container">
-    </div>
+    <!--<header class="header-container">
+    Le bloc contenant vos titres 
+    <div class="titles-block">
+        <header/>-->           
 
-    <!-- =====================================================
-        FENÊTRE D'INFORMATIONS
-    ========================================================== -->
-    <div id="info-modal"
-        class="info-modal">
-        <div class="info-modal-content">
-            <button
-                type="button"
-                class="info-modal-close"
-                aria-label="Fermer">
-                ×
-            </button>
+<div id="loading">...</div>      
+    <!-- C'est cette div qui portera vos barres de défilement et vos limites de hauteur -->
+<div id="excel-table-container" class="table-container"></div>  
+<!-- Moteur d'analyse ultra-léger et autonome intégré directement dans la page -->
 
-            <h3 id="info-modal-title"
-                class="info-modal-title">
-            </h3>
-
-            <div id="info-modal-body">
-            </div>
-
-            <div class="info-modal-footer">
-
-                <button
-                    type="button"
-                    id="info-modal-close-btn">
-                    Fermer
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================
-        JAVASCRIPT
-    ========================================================== -->
-    <script>
-        // Date du jour
-        const aujourdHui = new Date();
-
-        // Format yyyy-mm-dd en heure locale
-        const annee = aujourdHui.getFullYear();
-        const mois = String(aujourdHui.getMonth() + 1).padStart(2, '0');
-        const jour = String(aujourdHui.getDate()).padStart(2, '0');
-        const dateDebut = `${annee}-${mois}-${jour}`;
-
-        // Dernier jour de l'année suivante
-        const dateFin = `${annee + 1}-12-31`;
-
-        // Construction du lien
-        const url = 
-        `https://api.ffcorientation.fr/iframe/agenda/liste/?du=${dateDebut}&au=${dateFin}&types=cou&page=1`;
-
-        document.getElementById('lienAgenda').href = url;
-        console.log("Clic détecté sur la balise d'orientation");
-    </script>    
-    <script>
-    /* =========================================================
-        FICHIERS
-      ========================================================= */
+<script>
+    // Date du jour
+    const aujourdHui = new Date();
+    // Format yyyy-mm-dd en heure locale
+    const annee = aujourdHui.getFullYear();
+    const mois = String(aujourdHui.getMonth() + 1).padStart(2, '0');
+    const jour = String(aujourdHui.getDate()).padStart(2, '0');
+    const dateDebut = `${annee}-${mois}-${jour}`;
+    // Dernier jour de l'année suivante
+    const dateFin = `${annee + 1}-12-31`;
+    // Construction du lien
+    const url = 
+    `https://api.ffcorientation.fr/iframe/agenda/liste/?du=${dateDebut}&au=${dateFin}&types=cou&page=1`;
+    document.getElementById('lienAgenda').href = url;
+    console.log("Clic détecté sur la balise d'orientation");
+</script>
+<script>
     const csvFileUrl = 'donnees.csv';
-    const infoFileUrl = 'infos.json';
 
-    let infosGroupes = {};
-
-    /* =========================================================
-        DICTIONNAIRE DES LIENS DU TABLEAU
-      ========================================================= */
+    // VOTRE DICTIONNAIRE DE LIENS (Pour vos grands titres et cellules)
     const liensPersonnalises = {
-        "1.Rés.": "",      
-        "1.Pl.": "",
-
-        "2.Hor.":"",
-        "2.Rés.": "",
-        "2.Pl.":"",
-        "2.écart":"",
-
-        "3.Hor.":"",
-        "3.Rés.": "",
-        "3.Pl.":"",
-        "3.écart":"",
+    "1.Circ.": "",
+    "1.Hor.": "",
+    "1.Rés.": "",
+    "1.Pl.": "",
+    "1.écart": "",
+    "2.Circ.": "",
+    "2.Hor.": "",
+    "2.Rés.": "",
+    "2.Pl.": "",
+    "2.écart": "",
+    "3.Circ.": "",
+    "3.Hor.": "",
+    "3.Rés.": "",
+    "3.Pl.": "",
+    "3.écart": "",
+    "4.Circ.": "",
+    "4.Hor.": "",
+    "4.Rés.": "",
+    "4.Pl.": "",
+    "4.écart": "",
+    "5.Circ.": "",
+    "5.Hor.": "",
+    "5.Rés.": "",
+    "5.Pl.": "",
+    "5.écart": "",
     };
 
-    /* =========================================================
-        CHARGEMENT DU CSV
-      ========================================================= */
     async function loadCsvTable() {
         try {
-            /* =================================================
-                CHARGEMENT DE INFOS.JSON
-            ================================================= */
-            try {
-                const infoResponse =
-                    await fetch(infoFileUrl);
+            const response = await fetch(csvFileUrl);
+            if (!response.ok) throw new Error("Le fichier 'test2.csv' est introuvable.");
+            
+            const buffer = await response.arrayBuffer();
+            const decoder = new TextDecoder('windows-1252'); 
+            const textData = decoder.decode(buffer);
+            
+            const lines = textData.split(/\r?\n/);
+            if (lines.length === 0) throw new Error("Le fichier CSV est vide.");
 
-                if (infoResponse.ok) {
-
-                    infosGroupes =
-                        await infoResponse.json();
-
-                    console.log(
-                        "infos.json chargé",
-                        infosGroupes
-                    );
-
-                } else {
-
-                    console.warn(
-                        "Fichier infos.json non trouvé."
-                    );
-                }
-
-            } catch (e) {
-
-                console.warn(
-                    "Impossible de charger infos.json :",
-                    e
-                );
-            }
-
-            /* =================================================
-                CHARGEMENT DU CSV
-            ================================================== */
-            const response =
-                await fetch(csvFileUrl);
-
-            if (!response.ok) {
-
-                throw new Error(
-                    "Le fichier 'donnees.csv' est introuvable."
-                );
-            }
-
-            /* =================================================
-                LECTURE WINDOWS-1252
-              ================================================= */
-            const buffer =
-                await response.arrayBuffer();
-
-            const decoder =
-                new TextDecoder('windows-1252');
-
-            const textData =
-                decoder.decode(buffer);
-
-            const lignesCsv = textData
-                .split(/\r?\n/)
-                .filter(line => line.trim() !== "" && !/^;+$/.test(line.trim()));
-
-            if (lignesCsv.length < 2) {
-                throw new Error("Le fichier CSV ne contient pas les deux lignes d'en-tête attendues.");
-            }
-
-            const lignesEntete = lignesCsv.slice(0, 2);
-            const lignesDonnees = lignesCsv.slice(2);
-            const marqueur = "INSCRIPTIONS COMPLEMENTAIRES";
-            const indexMarqueur = lignesDonnees.findIndex(line =>
-                (line.split(';')[0] || "").trim().toLocaleUpperCase('fr-FR') === marqueur
-            );
-
-            let lignesInitiales;
-            let lignesComplementaires;
-            if (indexMarqueur >= 0) {
-                lignesInitiales = lignesDonnees.slice(0, indexMarqueur);
-                lignesComplementaires = lignesDonnees.slice(indexMarqueur + 1);
-            } else {
-                lignesInitiales = lignesDonnees;
-                lignesComplementaires = [];
-            }
-
-            const toutesLesLignesParticipants = [...lignesInitiales, ...lignesComplementaires];
+            // --- 1. DECOUPAGE AUTOMATIQUE ET SCAN DES GROUPES VIDES ---
             const colonnesAvecDonnees = new Set();
-            toutesLesLignesParticipants.forEach(line => {
-                line.split(';').forEach((cellValue, colIndex) => {
-                    if (cellValue.trim() !== "") colonnesAvecDonnees.add(colIndex);
-                });
+            lines.forEach((line, rowIndex) => {
+                if (line.trim() === "" || /^;+$/.test(line.trim())) return;
+                if (rowIndex >= 2) { // Uniquement dans le corps des données
+                    const cells = line.split(';');
+                    cells.forEach((cellValue, colIndex) => {
+                        if (cellValue.trim() !== "") {
+                            colonnesAvecDonnees.add(colIndex);
+                        }
+                    });
+                }
             });
 
-            /* =================================================
-                TEST D'ACTIVITÉ D'UN GROUPE DE 5
-              ================================================= */
-            function estGroupeActif(
-                indexDeDepart
-            ) {
-
+            // Fonction magique pour vérifier si un groupe de 5 colonnes est actif
+            function estGroupeActif(indexDeDepart) {
                 for (let i = 0; i < 5; i++) {
-
-                    if (
-                        colonnesAvecDonnees.has(
-                            indexDeDepart + i
-                        )
-                    ) {
-                        return true;
-                    }
+                    if (colonnesAvecDonnees.has(indexDeDepart + i)) return true;
                 }
-                return false;
+                return false; // Le groupe de 5 colonnes est 100% vide sur tout le fichier
             }
 
-            /* =========================================================
-                TEST : LA LIGNE POSSÈDE-T-ELLE UNE DONNÉE VISIBLE ?
-            ========================================================= */
-            function ligneAUneDonneeVisible(cells) {
-            
-                for (let debutGroupe = 3;
-                    debutGroupe < cells.length;
-                    debutGroupe += 5) {
-                    
-                    // On ne regarde que les groupes qui restent visibles
-                    if (!estGroupeActif(debutGroupe)) {
-                        continue;
-                    }
+            // --- 2. GÉNÉRATION DU TABLEAU HTML EN BLOC ---
+            let htmlRaw = "<table><thead>";
+            let isBodyOpen = false;
+            const colonnesDeChoix = [];
+
+            lines.forEach((line, rowIndex) => {
+                if (line.trim() === "" || /^;+$/.test(line.trim())) return; 
+
+                const cells = line.split(';');
                 
-                    // Recherche d'au moins une cellule réellement remplie
-                    for (let i = 0; i < 5; i++) {
-                    
-                        const index = debutGroupe + i;
-                    
-                        if (index < cells.length &&
-                            cells[index].trim() !== "") {
+                let rowClass = "";
+                if (rowIndex === 0) rowClass = ' class="sticky-row-1"';
+                else if (rowIndex === 1) rowClass = ' class="sticky-row-2"';
+
+                if (rowIndex === 2 && !isBodyOpen) {
+                    htmlRaw += "</thead><tbody>";
+                    isBodyOpen = true;
+                }
+
+                htmlRaw += `<tr${rowClass}>`;
+
+                // On utilise un index de cellule virtuel pour gérer les sauts (skip) de fusions correctement
+                let colVirtualIndex = 0;
+
+                for (let colIndex = 0; colIndex < cells.length; colIndex++) {
+                    let cleanValue = cells[colIndex].trim();
+                    const cellTag = rowIndex < 2 ? 'th' : 'td';
+
+                    // --- CONFIGURATION AUTOMATIQUE DES MASQUAGES DE GROUPES ---
+                    if (colIndex >= 3) {
+                        // Calcule l'index de départ du groupe de 5 auquel appartient la colonne actuelle (3, 8, 13, 18, 23, ...)
+                        const startGroupIdx = 3 + Math.floor((colIndex - 3) / 5) * 5;
+                        
+                        // Si ce groupe spécifique est complètement vide, on l'ignore silencieusement
+                        if (!estGroupeActif(startGroupIdx)) {
+                            continue; // Passe directement à la colonne suivante (Ligne 1, Ligne 2 et tbody inclus !)
+                        }
+                    }
+
+                    // --- CSS DES COLONNES FIXES ---
+                    let cellClass = "";
+                    if (colIndex === 0) cellClass = 'col-1';
+                    else if (colIndex === 1) cellClass = 'col-2';
+                    else if (colIndex === 2) cellClass = 'col-3';
+                    else cellClass = 'dynamic-col';
+
+                    // --- FILTRE DES TEMPS ---
+                    if (cleanValue.includes(':')) {
+                        const timeParts = cleanValue.split(':');
+                        if (timeParts.length === 3) {
+                            const hours = timeParts[0].trim();
+                            if (hours === '00' || hours === '0' || hours === '') {
+                                cleanValue = `${timeParts[1]}:${timeParts[2]}`; 
+                            }
+                        }
+                    }
+
+                    // --- COLORATION DES COLONNES DE CHOIX ---
+                    if (colonnesDeChoix.includes(colIndex) && rowIndex >= 2) {
+                        cellClass += ' col-choix';
+                    }
+
+                    // --- RÉASSIGNATION DES LIENS ---
+                    let displayContent = cleanValue;
+                    if (liensPersonnalises[cleanValue]) {
+                        displayContent = `<a href="${liensPersonnalises[cleanValue]}" target="_blank">${cleanValue}</a>`;
+                    } else if (cleanValue.startsWith('http://') || cleanValue.startsWith('https://')) {
+                        displayContent = `<a href="${cleanValue}" target="_blank">${cleanValue}</a>`;
+                    }
+
+                    // --- GESTION DES COLSYNPANS SUR LA LIGNE 1 (Fusions automatiques de vos 20 groupes) ---
+                    let colspanAttr = "";
+                    let skipCell = false;
+
+                    if (rowIndex === 0) {
+                        // Bloc fixe initial (Colonnes 1 à 3)
+                        if (colIndex === 0) { 
+                            colspanAttr = ' colspan="3"'; 
+                        } else if (colIndex === 1 || colIndex === 2) { 
+                            skipCell = true; 
+                        }
+
+                        
+                        // Traitement automatique des grands titres de vos 20 groupes de 5 colonnes
+                        else if (colIndex >= 3) {
+                            // On trouve l'emplacement relatif de la colonne à l'intérieur de son bloc de 5 (0, 1, 2, 3 ou 4)
+                            const positionDansLeBloc = (colIndex - 3) % 5;
                             
-                            return true;
-                        }
-                    }
-                }
-            
-                return false;
-            }
+                            if (positionDansLeBloc === 0) {
+                                // C'est la première colonne d'un bloc actif : on lui donne sa fusion de 5
+                                colspanAttr = ' colspan="5"';
 
-            const colonnesDeChoix = [
-                4, 9, 14, 19, 24,
-                29, 34, 39, 44,
-                49, 54, 59, 64,
-                69, 74, 79, 84,
-                89, 94, 99
-            ];
+                        // PARAMÉTRAGE DE VOTRE POP-UP : Définissez le texte explicatif et le lien pour ce titre
+                        const textePopup = "Explication pour le bloc : " + cleanValue;
+                        const urlOptionnelle = "https://github.com"; // Mettez votre lien ou laissez vide ""
 
-            function construireTableau(lignesSection, ajouterTotaux) {
-                let html = "<table><thead>";
-                let isBodyOpen = false;
-                const lignesPourTableau = [...lignesEntete, ...lignesSection];
-                let ligneTotaux = null;
-
-                if (ajouterTotaux) {
-                    const nombreColonnes = Math.max(
-                        3,
-                        ...toutesLesLignesParticipants.map(line => line.split(';').length),
-                        ...lignesEntete.map(line => line.split(';').length)
-                    );
-                    const cellulesTotaux = Array(nombreColonnes).fill("");
-                    cellulesTotaux[0] = "TOTAL";
-                    for (let debutGroupe = 3; debutGroupe < nombreColonnes; debutGroupe += 5) {
-                        let total = 0;
-                        lignesSection.forEach(line => {
-                            const cells = line.split(';');
-                            if (ligneAUneDonneeVisible(cells) && (cells[debutGroupe] || "").trim() !== "") total++;
-                        });
-                        cellulesTotaux[debutGroupe] = String(total);
-                    }
-                    ligneTotaux = cellulesTotaux.join(';');
-                    lignesPourTableau.push(ligneTotaux);
-                }
-
-                lignesPourTableau.forEach((line, rowIndex) => {
-
-                    /* -----------------------------------------
-                        IGNORE LES LIGNES VIDES
-                      ----------------------------------------- */
-                    const cells =
-                        line.split(';');
-                    /* Passage au tbody dès la première ligne de données */
-                    if (rowIndex >= 2 && !isBodyOpen) {
-                        html += "</thead><tbody>";
-                        isBodyOpen = true;
-                    }    
-
-                    /* =================================================
-                        MASQUAGE DES PERSONNES SANS DONNÉE VISIBLE
-                      ================================================= */
-                    const isTotalRow = ligneTotaux !== null && line === ligneTotaux;
-                    if (rowIndex >= 2 && !isTotalRow && !ligneAUneDonneeVisible(cells)) {
-                        return;
-                    }    
-
-                    /* -----------------------------------------
-                        CLASSES DES LIGNES D'EN-TÊTE
-                      ----------------------------------------- */
-                    let rowClass = "";
-                    if (isTotalRow) {
-                        rowClass = ' class="ligne-totaux"';
-                    } else if (rowIndex === 0) {
-                        rowClass = ' class="sticky-row-1"';
-                    } else if (rowIndex === 1) {
-                        rowClass = ' class="sticky-row-2"';
-                    }
-
-                    html +=
-                        `<tr${rowClass}>`;
-
-                    /* -----------------------------------------
-                        INDEX VIRTUEL
-                      ----------------------------------------- */
-                    let colVirtualIndex = 0;
-
-                    /* =================================================
-                        TRAITEMENT DES CELLULES
-                      ================================================= */
-                    for (
-                        let colIndex = 0;
-                        colIndex < cells.length;
-                        colIndex++
-                    ) {
-
-                        let cleanValue =
-                            cells[colIndex].trim();
-
-                        const cellTag =
-                            rowIndex < 2
-                                ? 'th'
-                                : 'td';
-
-                        /* =============================================
-                            MASQUAGE AUTOMATIQUE DES GROUPES VIDES
-                          ============================================= */
-                        if (colIndex >= 3) {
-
-                            const startGroupIdx =
-                                3 +
-                                Math.floor(
-                                    (colIndex - 3) / 5
-                                ) * 5;
-
-                            if (
-                                !estGroupeActif(
-                                    startGroupIdx
-                                )
-                            ) {
-
-                                continue;
-                            }
-                        }
-
-                        /* =============================================
-                            CLASSES DES COLONNES
-                          ============================================= */
-                        let cellClass = "";
-
-                        if (colIndex === 0) {
-
-                            cellClass = "col-1";
-
-                        } else if (colIndex === 1) {
-
-                            cellClass = "col-2";
-
-                        } else if (colIndex === 2) {
-
-                            cellClass = "col-3";
-
-                        } else {
-
-                            cellClass = "dynamic-col";
-                        }
-
-                        /* =============================================
-                            CORRECTION DES TEMPS
-                          ============================================= */
-                        if (cleanValue.includes(':')) {
-
-                            const timeParts =
-                                cleanValue.split(':');
-
-                            if (
-                                timeParts.length === 3
-                            ) {
-
-                                const hours =
-                                    timeParts[0].trim();
-
-                                if (
-                                    hours === '00' ||
-                                    hours === '0' ||
-                                    hours === ''
-                                ) {
-
-                                    cleanValue =
-                                        `${timeParts[1]}:${timeParts[2]}`;
-                                }
-                            }
-                        }
-
-                        /* =============================================
-                            COLORATION DES COLONNES DE CHOIX
-                          ============================================= */
-                        if (
-                            colonnesDeChoix.includes(
-                                colIndex
-                            ) &&
-                            rowIndex >= 2
-                        ) {
-
-                            cellClass +=
-                                ' col-choix';
-                        }
-
-                        /* =============================================
-                            CONTENU AVEC LIEN
-                          ============================================= */
-                        let displayContent =
-                            cleanValue;
-
-                        if (
-                            liensPersonnalises[
-                                cleanValue
-                            ]
-                        ) {
-
-                            displayContent = `
-
-                                <a
-                                    href="${liensPersonnalises[cleanValue]}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    ${cleanValue}
-                                </a>
-                            `;
-
-                        } else if (
-                            cleanValue.startsWith(
-                                'http://'
-                            ) ||
-                            cleanValue.startsWith(
-                                'https://'
-                            )
-                        ) {
-
-                            displayContent = `
-
-                                <a
-                                    href="${cleanValue}"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                >
-                                    ${cleanValue}
-                                </a>
-
-                            `;
-                        }
-
-                        /* =============================================
-                            FOND NEUTRE DES GROUPES VIDES SUR UNE LIGNE
-                          ============================================= */
-                        if (
-                            rowIndex >= 2 &&
-                            colIndex >= 3
-                        ) {
-
-                            const debutGroupe =
-                                3 +
-                                Math.floor(
-                                    (colIndex - 3) / 5
-                                ) * 5;
-
-                            const finGroupe =
-                                debutGroupe + 5;
-
-                            const cellulesDuGroupe =
-                                cells.slice(
-                                    debutGroupe,
-                                    finGroupe
-                                );
-
-                            const estGroupeEntierementVide =
-                                cellulesDuGroupe.every(
-                                    val =>
-                                        val.trim() === ""
-                                );
-
-                            if (
-                                estGroupeEntierementVide
-                            ) {
-
-                                cellClass +=
-                                    ' groupe-vide';
-                            }
-                        }
-
-                        /* =============================================
-                            CORRECTION DES DATES EXCEL
-                          ============================================= */
-                        if (
-                            cleanValue.includes('-') ||
-                            (
-                                cleanValue.includes('/') &&
-                                cleanValue
-                                    .split('/')
-                                    .length === 3
-                            )
-                        ) {
-
-                            const mois = {
-
-                                "janv": "1",
-                                "févr": "2",
-                                "mars": "3",
-                                "avr": "4",
-                                "mai": "5",
-                                "juin": "6",
-                                "juil": "7",
-                                "août": "8",
-                                "sept": "9",
-                                "oct": "10",
-                                "nov": "11",
-                                "déc": "12",
-
-                                "sep": "9",
-                                "feb": "2",
-                                "apr": "4",
-                                "aug": "8",
-                                "dec": "12"
-                            };
-
-                            if (
-                                cleanValue.includes('-')
-                            ) {
-
-                                const parts =
-                                    cleanValue
-                                        .toLowerCase()
-                                        .replace('.', '')
-                                        .split('-');
-
-                                if (
-                                    parts.length === 2 &&
-                                    mois[parts[0]]
-                                ) {
-
-                                    cleanValue =
-                                        `${mois[parts[0]]}/${parts[1]}`;
-                                }
+                        // On ajoute le petit bouton ℹ️ à côté du texte de l'en-tête
+                        displayContent = `${cleanValue} <span class="info-icon" onclick="openPopup(event, '${cleanValue}', 
+                        '${textePopup}', '${urlOptionnelle}')">ℹ️</span>`;
 
                             } else {
-
-                                const parts =
-                                    cleanValue.split('/');
-
-                                const jour =
-                                    parseInt(
-                                        parts[0],
-                                        10
-                                    );
-
-                                const moisNum =
-                                    parseInt(
-                                        parts[1],
-                                        10
-                                    );
-
-                                if (
-                                    moisNum === 12
-                                ) {
-
-                                    cleanValue =
-                                        `${jour}/${moisNum}`;
-                                }
-                            }
-                        }
-
-                        /* =================================================
-                            FUSIONS DE LA LIGNE 1
-                          ================================================= */
-                        let colspanAttr = "";
-
-                        let skipCell = false;
-
-                        if (rowIndex === 0) {
-
-                            /* ---------------------------------------------
-                                GROUPE FIXE DES 3 PREMIÈRES COLONNES
-                              --------------------------------------------- */
-                            if (colIndex === 0) {
-
-                                colspanAttr =
-                                    ' colspan="3"';
-
-                            } else if (
-                                colIndex === 1 ||
-                                colIndex === 2
-                            ) {
-
+                                // Ce sont les 4 cellules suivantes du bloc : on les fusionne (efface)
                                 skipCell = true;
                             }
-
-                            /* ---------------------------------------------
-                                GROUPES DE 5 COLONNES
-                              --------------------------------------------- */
-                            else if (
-                                colIndex >= 3
-                            ) {
-
-                                const positionDansLeBloc =
-                                    (colIndex - 3) % 5;
-
-                                if (
-                                    positionDansLeBloc === 0
-                                ) {
-
-                                    /* ===============================
-                                        FUSION DE 5 COLONNES
-                                      =============================== */
-                                    colspanAttr =
-                                        ' colspan="5" ';
-
-                                    /* ===============================
-                                        NUMÉRO DU GROUPE
-                                      =============================== */
-                                    const numeroGroupe =
-                                        Math.floor(
-                                            (colIndex - 3) / 5
-                                        ) + 1;
-
-                                    const cleInfo =
-                                        "groupe" +
-                                        numeroGroupe;
-
-                                    /* ===============================
-                                        AJOUT DU BOUTON INFO
-                                      =============================== */
-                                    if (
-                                        infosGroupes[
-                                            cleInfo
-                                        ]
-                                    ) {
-
-                                        displayContent += `
-
-                                            <button
-                                                type="button"
-                                                class="info-btn"
-                                                data-info="${cleInfo}"
-                                                aria-label="Informations"
-                                                title="Informations complémentaires"
-                                            >
-                                                ⓘ
-                                            </button>
-
-                                        `;
-                                    }
-
-                                } else {
-
-                                    skipCell = true;
-                                }
-                            }
                         }
-
-                        /* ---------------------------------------------
-                            CELLULE IGNORÉE
-                          --------------------------------------------- */
-                        if (skipCell) {
-                            continue;
-                        }
-
-                        /* ---------------------------------------------
-                            CRÉATION DE LA CELLULE
-                          --------------------------------------------- */
-                        html +=
-                            `<${cellTag}
-                                class="${cellClass}"
-                                ${colspanAttr}>
-                                ${displayContent}
-                            </${cellTag}>`;
-
                     }
 
-                    html += "</tr>";
-                });
-                html += isBodyOpen ? "</tbody></table>" : "</thead></table>";
-                return html;
-            }
+                    if (skipCell) continue;
 
-            let htmlRaw = construireTableau(lignesInitiales, true);
-            if (lignesComplementaires.length > 0) {
-                htmlRaw += '<div class="separateur-inscriptions"><strong>Inscriptions complémentaires</strong></div>';
-                htmlRaw += construireTableau(lignesComplementaires, false);
-            }
+                    htmlRaw += `<${cellTag} class="${cellClass}"${colspanAttr}>${displayContent}</${cellTag}>`;
+                }
 
-            /* =========================================================
-                AFFICHAGE
-              ========================================================= */
-            const container =
-                document.getElementById(
-                    'excel-table-container'
-                );
+                htmlRaw += "</tr>";
+            });
 
-            container.innerHTML =
-                htmlRaw;
+            htmlRaw += isBodyOpen ? "</tbody></table>" : "</thead></table>";
 
-            document.getElementById(
-                'loading'
-            ).style.display = 'none';
+            const container = document.getElementById('excel-table-container');
+            container.innerHTML = htmlRaw;
+
+            document.getElementById('loading').style.display = 'none';
 
         } catch (error) {
-
-            console.error(
-                "Détails :",
-                error
-            );
-
-            document.getElementById(
-                'loading'
-            ).innerText =
-                "Erreur : " + error.message;
+            console.error("Détails :", error);
+            document.getElementById('loading').innerText = "Erreur : " + error.message;
         }
-
     }
 
-    /* =========================================================
-        FENÊTRE D'INFORMATIONS
-      ========================================================= */
-    const infoModal =
-        document.getElementById(
-            'info-modal'
-        );
-
-    const infoModalTitle =
-        document.getElementById(
-            'info-modal-title'
-        );
-
-    const infoModalBody =
-        document.getElementById(
-            'info-modal-body'
-        );
-
-    /* =========================================================
-        OUVERTURE
-      ========================================================= */
-    function ouvrirInfo(cleInfo) {
-
-        const info =
-            infosGroupes[cleInfo];
-
-        if (!info) {
-
-            return;
-        }
-
-        /* -----------------------------------------
-            TITRE
-          ----------------------------------------- */
-        infoModalTitle.textContent =
-            info.titre || "Informations";
-
-        /* -----------------------------------------
-            NETTOYAGE
-          ----------------------------------------- */
-        infoModalBody.innerHTML = "";
-
-        /* -----------------------------------------
-            TEXTES
-          ----------------------------------------- */
-        if (
-            Array.isArray(info.textes)
-        ) {
-
-            info.textes.forEach(
-                texte => {
-
-                    const p =
-                        document.createElement(
-                            "p"
-                        );
-
-                    p.className =
-                        "info-modal-text";
-
-                    p.textContent =
-                        texte;
-
-                    infoModalBody.appendChild(
-                        p
-                    );
-
-                }
-            );
-        }
-
-        /* -----------------------------------------
-            LIENS
-          ----------------------------------------- */
-        if (
-            Array.isArray(info.liens) &&
-            info.liens.length > 0
-        ) {
-
-            const blocLiens =
-                document.createElement(
-                    "div"
-                );
-
-            info.liens.forEach(
-                lien => {
-
-                    const p =
-                        document.createElement(
-                            "p"
-                        );
-
-                    const a =
-                        document.createElement(
-                            "a"
-                        );
-
-                    a.href =
-                        lien.url;
-
-                    a.target =
-                        "_blank";
-
-                    a.rel =
-                        "noopener noreferrer";
-
-                    a.textContent =
-                        "→ " + lien.texte;
-
-                    p.appendChild(a);
-
-                    blocLiens.appendChild(p);
-
-                }
-            );
-
-            infoModalBody.appendChild(
-                blocLiens
-            );
-        }
-
-        /* -----------------------------------------
-            DATE DE MISE À JOUR
-          ----------------------------------------- */
-        if (info.maj) {
-
-            const maj =
-                document.createElement(
-                    "p"
-                );
-
-            maj.style.fontSize =
-                "11px";
-
-            maj.style.opacity =
-                "0.7";
-
-            maj.style.marginTop =
-                "15px";
-
-            maj.textContent =
-                "Mis à jour le " +
-                info.maj;
-
-            infoModalBody.appendChild(
-                maj
-            );
-        }
-
-        /* -----------------------------------------
-            AFFICHAGE
-          ----------------------------------------- */
-        infoModal.style.display =
-            "flex";
-    }
-
-    /* =========================================================
-        FERMETURE
-      ========================================================= */
-    function fermerInfo() {
-
-        infoModal.style.display =
-            "none";
-    }
-
-    /* =========================================================
-        CLIC SUR UN BOUTON ⓘ
-      ========================================================= */
-    document.addEventListener(
-        "click",
-        function(event) {
-
-            const bouton =
-                event.target.closest(
-                    ".info-btn"
-                );
-
-            if (bouton) {
-
-                const cleInfo =
-                    bouton.dataset.info;
-
-                ouvrirInfo(
-                    cleInfo
-                );
-            }
-
-        }
-    );
-
-    /* =========================================================
-        BOUTON X
-      ========================================================= */
-    document
-        .querySelector(
-            ".info-modal-close"
-        )
-        .addEventListener(
-            "click",
-            fermerInfo
-        );
-
-    /* =========================================================
-        BOUTON FERMER
-      ========================================================= */
-    document
-        .getElementById(
-            "info-modal-close-btn"
-        )
-        .addEventListener(
-            "click",
-            fermerInfo
-        );
-
-    /* =========================================================
-        CLIC EN DEHORS DE LA FENÊTRE
-      ========================================================= */
-    infoModal.addEventListener(
-        "click",
-        function(event) {
-
-            if (
-                event.target === infoModal
-            ) {
-
-                fermerInfo();
-            }
-
-        }
-    );
-
-    /* =========================================================
-        TOUCHE ÉCHAP
-      ========================================================= */
-    document.addEventListener(
-        "keydown",
-        function(event) {
-
-            if (
-                event.key === "Escape"
-            ) {
+    // --- FONCTIONS DE CONTRÔLE DE LA POP-UP ---
+    window.openPopup = function(event, titre, texte, url) {
+        event.stopPropagation(); // Empêche le clic de déclencher le tri ou le survol de la ligne
         
-                fermerInfo();
-            }
-
+        document.getElementById('popup-title').innerText = titre;
+        document.getElementById('popup-text').innerText = texte;
+        
+        const linkBtn = document.getElementById('popup-link');
+        if (url && url.trim() !== "") {
+            linkBtn.href = url;
+            linkBtn.style.display = "inline-block"; // Affiche le bouton si le lien existe
+        } else {
+            linkBtn.style.display = "none"; // Cache le bouton si aucun lien
         }
-    );
+        
+        document.getElementById('info-popup').style.display = "flex";
+    }
+    
+    window.closePopup = function() {
+        document.getElementById('info-popup').style.display = "none";
+    }
 
-    /* =========================================================
-        LANCEMENT
-      ========================================================= */
-    window.onload =
-        loadCsvTable;
 
-    </script>
-</div>
+    window.onload = loadCsvTable;
+</script>
 
-<!-- =========================================================
-    PIED DE PAGE
-    ========================================================= -->
-<p style="color:#e0dada">
 
-    Tableau des horaires et résultats
-    mis à jour le 06/12/2026 19:54
-</p>
+<p style=" color :#e0dada ">Tableau des horaires et résultats mis à jour le 08/12/2026 18:09</p>
+</div></div></div>
 </body>
 </html>
+
+
+<!-- Fenêtre Pop-up d'information 
+<div id="info-popup" class="popup-overlay">
+    <div class="popup-box">
+        <h3 id="popup-title">Informations</h3>
+        <p id="popup-text">Voici les détails explicatifs concernant ce groupe de colonnes.</p>-->
+        
+        <!-- Bouton de lien cliquable optionnel 
+        <a id="popup-link" href="#" target="_blank" class="popup-btn btn-link" style="display:none;">En savoir plus</a>-->
+        
+        <!-- Bouton pour fermer 
+        <div class="popup-btn btn-close" onclick="closePopup()">Fermer</div>-->
+
