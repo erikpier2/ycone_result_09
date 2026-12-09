@@ -155,6 +155,26 @@
         margin: 0 !important;
     }
 
+    /* =========================================================
+        BOUTONS ENTETE (AGENDA FFCO, LBFCO, HISTORIQUE)
+    ========================================================= */
+    .bouton {
+        display: inline-block;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        background-color:#004499;    /*#0066cc est un bleu vif */
+        color: rgb(244, 240, 24);
+        text-decoration: none;
+        border-radius: 10px;
+        border: 1px solid #f0741c;
+        transition: background-color 0.2s; /* Animation douce */
+    }
+
+    .bouton:hover {
+        background-color: #16a34a;
+        color: white;
+    } 
 
     /* =========================================================
         CONTENEUR DU TABLEAU
@@ -530,23 +550,6 @@
         transform: scale(1.25);
     }
 
-    .bouton {
-        display: inline-block;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        background-color: #16a34a;   /*#0066cc est un bleu vif */
-        color: rgb(244, 240, 24);
-        text-decoration: none;
-        border-radius: 5px;
-        transition: background-color 0.2s; /* Animation douce */
-    }
-
-    .bouton:hover {
-        background-color: #004499;
-        color: white;
-    } 
-
     /* =========================================================
         BOUTON INFO ⓘ
     ========================================================= */
@@ -751,26 +754,6 @@
         aspect-ratio: 1 / 1;    
     }
 
-    /*=========================================================
-        MODIFICATIONS POUR LE HEADER PRINCIPAL
-    /*=========================================================*/
-      /* Conteneur principal de l'en-tête */
-    /*.entete-ycone {
-    /*    display: flex;
-    /*    justify-content: flex-start; /* Pousse les SVG à droite */
-    /*    align-items: flex-end;       /* Aligne les SVG sur le bas (niveau 2e ligne) */
-    /*    flex-wrap: wrap;             /* Permet le passage à la ligne sur mobile */
-    /*    gap: 15px;
-    /*    margin-bottom: 15px;
-    /*}
-
-    /* Bloc Icône + Textes */
-    /*.bloc-titre {
-    /*    display: flex;
-    /*    align-items: stretch; /* Étire l'icône sur la hauteur des 2 lignes */
-    /*     gap: 15px;           /* Espace entre l'icône et le titre */
-    /*}
-
     /* L'icône s'adapte à la hauteur des deux lignes */
     .icone-principale {
         height: 4.2em;        /* Ajuste cette valeur si besoin selon la taille de ta police */
@@ -826,16 +809,16 @@
     .bloc-svg svg:hover {
         transform: scale(1.25);
     }  
-     Style appliqué UNIQUEMENT à ce SVG */
+     /*Style appliqué UNIQUEMENT à ce SVG */
     .svg-encadre {
-        border: 1px solid #f0741c;
+        border: 1px solid #62ec6b;
         border-radius: 5px 5px 5px 5px; /* ou 8px pour des coins légèrement arrondis */
         box-sizing: content-box; /* évite que le padding écrase la taille de l'icône */
         transition: transform 0.25s ease, border-color 0.25s ease;
     }
     /* Effet au survol du lien parent */
-    .lien-icone:hover .svg-encadre {
-        border-color: #dc2626;
+    .svg-encadre:hover {
+        border-color:#ee9352;
         transform: scale(1.25);
     } 
 
@@ -907,13 +890,10 @@
 
     <!-- Droite (ou dessous sur mobile) : Vos 3 liens avec leurs SVG -->
     <div class="header-icons">
-            <!--
-            <a class="bouton" id="lienAgenda" href="#" target="_blank" rel="noopener"
-            title="Consulter l'agenda FFCO"> Agenda FFCO
-            </a>&#8195;  -->      
-            <a href="https://perrin.alwaysdata.net/co-live/index.html"            
-            target="_blank" title="OrientLive" alt="OrientLive">
-            <svg  class="svg-encadre" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="26" height="26" role="img" aria-hidden="true">
+        <a href="https://perrin.alwaysdata.net/co-live/index.html"            
+                target="_blank" title="OrientLive" alt="OrientLive">
+            <svg  class="svg-encadre" xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 128 128" width="28" height="28" role="img" aria-hidden="true">
                 <rect width="128" height="128" rx="30" fill="#1D6B43"/>
                 <!-- courbes de niveau -->
                 <ellipse cx="60" cy="74" rx="52" ry="36" fill="none" stroke="#fff" stroke-opacity=".10" stroke-width="2"/>
@@ -927,44 +907,45 @@
                 <!-- ondes : direct -->
                 <path d="M88 31 A13 13 0 0 1 101 44" fill="none" stroke="#FFC27A" stroke-width="5" stroke-linecap="round"/>
                 <path d="M88 19 A25 25 0 0 1 113 44" fill="none" stroke="#FFC27A" stroke-width="5" stroke-linecap="round" stroke-opacity=".7"/>
-            </svg></a>&#8195;           
+            </svg>
+        </a>&#8195;           
 
-            <a class="bloc-svg" href="https://www.co-live.fr/olive/resultats.php"
-            target="_blank" title="O'Live résultats">
+        <a class="bloc-svg" href="https://www.co-live.fr/olive/resultats.php"
+                target="_blank" title="O'Live résultats">
             <img viewBox="0 0 128 128" width="25" height="25" role="img" aria-hidden="true"
             src="https://play-lh.googleusercontent.com/1WkCLuYt-HrnFsMi9wBW3RvkqlGNcJ0wnRkufS904cY2mvr6tXZ4uDpc-LPlw7Bx1g5TW3u5RWKr0Jgk6wlU=w480-h960-rw"/>
-            </a>&#8195;
+        </a>&#8195;
 
-            <a class="bloc-svg" 
-            href="https://liveresultat.orientering.se/beta/?lang=fr"
-            target="_blank" title="liveresultat" alt="liveresultat">                    
+        <a class="bloc-svg" href="https://liveresultat.orientering.se/beta/?lang=fr"
+                arget="_blank" title="liveresultat" alt="liveresultat">                    
             <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" role="img" xmlns="http://www.w3.org/2000/svg">
                 <rect x="1" y="1" width="30" height="30" rx="4" fill="#ffffff"></rect>
                 <path d="M31 1 v26 a4 4 0 0 1 -4 4 H1 Z" fill="orange"></path>
                 <rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="rgba(0,0,0,0.15)" 
-                stroke-width="1"></rect></svg>
-            </a> 
+                stroke-width="1"></rect>
+            </svg>
+        </a> 
     </div>
 </div> 
 
     <!-- Les 3 liens au-dessus du tableau -->
     <nav class="liens-navigation">
         <h2>
-            <a class="bouton" id="lienAgenda" href="#" target="_blank" rel="noopener"
-            title="Consulter l'agenda FFCO"> Agenda FFCO</a>&#8195;              
-            📅 de la Ligue :
-            <a class="lien"
+            <a class="bouton" 
+                href="https://erikpier2.github.io/ycone_2026/"
+                target="_blank">
+                <i>HISTORIQUE</i>
+            </a>&#8195;
+            <a class="bouton" id="lienAgenda"
+                href="#" target="_blank" rel="noopener"
+                title="Consulter l'agenda FFCO"> 
+                <i>Agenda FFCO</i>
+            </a>&#8195;            
+            <a class="bouton"
                 href="https://docs.google.com/spreadsheets/d/1httJl1hiOHUBR7Vo0rlS1slkQXeuAh_5/edit?gid=91997828#gid=91997828"
                 target="_blank">
-                <i>LBFCO</i>
-            </a> &#8195;        
-            Lien : 
-            <a class="lien" 
-                href="https://erikpier2.github.io/ycone_2026/"
-                target="_blank"><i>HISTORIQUE</i></a>
-            <span>
-                &#8195;&#8195;&#8195;&#8195;&#8195;
-            </span>
+                📅<i> LBFCO</i>
+            </a> &#8195; 
             
             <!--  <span>   
                 &#8195;&#8195;&#8195;&#8195;&#8195;
