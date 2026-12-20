@@ -40,16 +40,16 @@
 },
 
   "groupe2": {
-    "titre": "Sprint [cn] régionale Couchey(21) sam 19/12/2026",
+    "titre": "",
     "textes": [
-    "Challenge hivernal de sprint du CD21",
+    "",
     "",
     ""
   ],
     "liens": [
     {
-      "texte": "Annonce",
-      "url": "https://api.ffcorientation.fr/media/invitations/Regionale-sprint-2026-ADOC.pdf"
+      "texte": "",
+      "url": ""
     },
     {
       "texte": "",
